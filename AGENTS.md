@@ -15,3 +15,4 @@
 - Create live-update channels with `uniqueChannelName()`; reusing a channel name across mounted listeners throws and blanks signed-in pages.
 - Read browser-only values (`window`, storage) inside effects or event handlers, never during render, because pages are now rendered on the server first.
 - Keep per-market campaign landing copy in `src/config/marketLandings.ts` rendered by one shared page at direct canonical paths (`/usa`, `/schengen`, `/uk`, `/canada`, `/brazil`, `/japan`), with permanent `/lp/*` redirects and a test that no sentence repeats across markets and no guarantee/government claims appear, so ad pages stay unique and policy-safe.
+- Load the Skyfree chat widget site-wide from `src/lib/headScripts.ts`, skipped in the iOS wrapper, with skyfree.io allowed in the CSP, to keep third-party scripts out of the native app.
