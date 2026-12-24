@@ -42,3 +42,9 @@
 
 - [x] Link the supplied Analytics measurement ID and configure consent-first site-wide page reports without duplicate initial views or WhatsApp conversions.
 - [x] Test page navigation, consent ordering and iOS exclusion; browser shows one initial Analytics request, correct queued navigation title/path, and no iOS tracking scripts. Report readback in Google Analytics is not available through the browser-tracking connection.
+
+# Marketing review and approved SEO fixes
+
+- [x] Correct the sitemap generator, 75 existing XML URLs, and robots directive to the primary www domain; preview validation and build pass, both approved findings recorded fixed. Publication and scanner confirmation remain pending.
+- [x] Review Google Ads through the authorized connection: current policy restrictions, account spend and conversion types verified for 2026-11-24 through 2026-12-23; no campaigns or budgets changed.
+- [x] Review landing-page testing and measured performance: report mobile chat overlap, slow homepage loading and blocked regional Google signal; WhatsApp browser test hit provider HTTP 429, so end-to-end chat opening remains unverified. No design or tracking change authorized.

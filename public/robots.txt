@@ -23,4 +23,4 @@ Disallow: /payment-success
 Disallow: /payment-failed
 Disallow: /images/
 
-Sitemap: https://visafaster.com/sitemap.xml
+Sitemap: https://www.visafaster.com/sitemap.xml

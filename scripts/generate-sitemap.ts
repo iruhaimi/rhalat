@@ -4,7 +4,7 @@ import { resolve } from "path";
 // Runs before `vite dev` and `vite build` via predev/prebuild npm scripts.
 // Outputs public/sitemap.xml with indexable public routes and published content.
 
-const BASE_URL = "https://visafaster.com";
+const BASE_URL = "https://www.visafaster.com";
 const SUPABASE_URL = "https://hgxvwziiumjxifpgpjce.supabase.co";
 const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhneHZ3emlpdW1qeGlmcGdwamNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkzNzAxMDMsImV4cCI6MjA4NDk0NjEwM30.5RxkiSiAeAy6Q7VOFlVeXQHrm6CSNvIqV3yQZXh9Lng";
