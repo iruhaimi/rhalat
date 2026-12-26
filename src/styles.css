@@ -253,6 +253,9 @@ html.admin-hide-urgent main [data-urgent-banner="true"] { display: none !importa
 .ads-campaign h1, .ads-campaign h2, .ads-campaign h3 { letter-spacing: 0; }
 .ads-hero-scrim { background: hsl(var(--campaign-scrim) / 0.82); }
 .ads-mobile-cta { padding-bottom: calc(0.75rem + var(--safe-area-bottom, 0px)); }
+@media (max-width: 767px) {
+  :root:has(.ads-mobile-cta) { --site-chat-bottom: 6rem; }
+}
 @media (min-width: 768px) {
   .ads-campaign { padding-bottom: 0; }
   .ads-hero-scrim { background: hsl(var(--campaign-scrim) / 0.67); }

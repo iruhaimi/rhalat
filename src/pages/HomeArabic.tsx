@@ -36,11 +36,11 @@ export default function HomeArabic() {
   });
 
   const { data: visaTypes = [] } = useQuery({
-    queryKey: ['active-visa-types-with-country'],
+    queryKey: ['home-active-visa-types'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('visa_types')
-        .select('*, country:countries(*)')
+        .select('*')
         .eq('is_active', true);
       if (error) throw error;
       return (data || []) as VisaType[];

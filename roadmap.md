@@ -48,3 +48,9 @@
 - [x] Correct the sitemap generator, 75 existing XML URLs, and robots directive to the primary www domain; preview validation and build pass, both approved findings recorded fixed. Publication and scanner confirmation remain pending.
 - [x] Review Google Ads through the authorized connection: current policy restrictions, account spend and conversion types verified for 2026-11-24 through 2026-12-23; no campaigns or budgets changed.
 - [x] Review landing-page testing and measured performance: report mobile chat overlap, slow homepage loading and blocked regional Google signal; WhatsApp browser test hit provider HTTP 429, so end-to-end chat opening remains unverified. No design or tracking change authorized.
+
+# Continued customer-experience improvements
+
+- [x] Keep the Skyfree launcher above campaign mobile contact bars: homepage and seven landings pass at 320/390/1280 widths; same-document return restores the original offset. Layout verified using the actual public widget/config as fixtures because Skyfree rejects localhost bootstrap (404 widget_unavailable).
+- [x] Defer the widget until DOM readiness/idle time, use a cacheable URL and remove the unused nested country payload from homepage visa reads; homepage countries/contact links and startup tests pass. No published speed improvement quantified.
+- [x] Run relevant tests and check build results: 20 tests pass and build OK. Google campaign goals, budgets and policy appeals remain unchanged. Actual chat-message delivery and post-publication performance still need live verification.

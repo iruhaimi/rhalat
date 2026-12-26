@@ -11,6 +11,7 @@ function initialize(pathname: string, userAgent = 'Mozilla/5.0') {
   };
   const context = {
     ...window,
+    setTimeout: (callback: () => void) => callback(),
     navigator: { userAgent },
     localStorage: { getItem: () => null },
     URLSearchParams,

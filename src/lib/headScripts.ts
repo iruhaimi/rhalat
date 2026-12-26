@@ -24,10 +24,28 @@ export const WEB_CHAT_WIDGET_SCRIPT = `
       // Skyfree web chat widget; skipped in Despia iOS like other third-party scripts.
       if (!__isDespiaIOS) {
         window.webChatConfig = { siteId: '02160242-4209-42f2-953e-3f7170d9aa22', siteHost: 'https://skyfree.io' };
-        var __wc = document.createElement('script');
-        __wc.async = true;
-        __wc.src = 'https://skyfree.io/widget.js?v=' + Date.now();
-        (document.body || document.head).appendChild(__wc);
+        function __positionChat() {
+          var host = document.querySelector('sf-chat-widget');
+          if (!host || !host.shadowRoot || host.shadowRoot.querySelector('[data-site-chat-position]')) return;
+          var style = document.createElement('style');
+          style.setAttribute('data-site-chat-position', '');
+          style.textContent = '@media (max-width: 767px) { .wrap:not(.t) .launcher { bottom: calc(var(--site-chat-bottom, 20px) + env(safe-area-inset-bottom, 0px)); } .wrap:not(.t):not(.fs) .panel { bottom: calc(var(--site-chat-bottom, 20px) + var(--widget-launcher-size) + 12px + env(safe-area-inset-bottom, 0px)); } }';
+          host.shadowRoot.appendChild(style);
+        }
+        function __loadChat() {
+          var __wc = document.createElement('script');
+          __wc.async = true;
+          __wc.src = 'https://skyfree.io/widget.js';
+          __wc.onload = __positionChat;
+          (document.body || document.head).appendChild(__wc);
+        }
+        // Give the first paint priority; a stable URL lets the browser reuse the widget.
+        function __scheduleChat() {
+          if (window.requestIdleCallback) window.requestIdleCallback(__loadChat, { timeout: 2000 });
+          else window.setTimeout(__loadChat, 0);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __scheduleChat, { once: true });
+        else __scheduleChat();
       }
     `;
 
