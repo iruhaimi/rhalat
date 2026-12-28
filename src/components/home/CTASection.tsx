@@ -55,8 +55,8 @@ export default function CTASection({ t }: CTASectionProps) {
               </Button>
             </motion.div>
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-body-ar text-white/80">
-              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4" />{isRTL ? 'بدون وسطاء' : 'No middlemen'}</span>
-              <span className="inline-flex items-center gap-2"><Users className="h-4 w-4" />{isRTL ? 'ضمان استرداد' : 'Refund guarantee'}</span>
+              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4" />{isRTL ? 'خدمة اختيارية' : 'Optional service'}</span>
+              <span className="inline-flex items-center gap-2"><Users className="h-4 w-4" />{isRTL ? 'سياسة استرداد واضحة' : 'Clear refund policy'}</span>
               <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4" />{isRTL ? 'دعم 24/7' : '24/7 support'}</span>
             </motion.div>
           </div>
