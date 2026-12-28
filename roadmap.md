@@ -54,3 +54,8 @@
 - [x] Keep the Skyfree launcher above campaign mobile contact bars: homepage and seven landings pass at 320/390/1280 widths; same-document return restores the original offset. Layout verified using the actual public widget/config as fixtures because Skyfree rejects localhost bootstrap (404 widget_unavailable).
 - [x] Defer the widget until DOM readiness/idle time, use a cacheable URL and remove the unused nested country payload from homepage visa reads; homepage countries/contact links and startup tests pass. No published speed improvement quantified.
 - [x] Run relevant tests and check build results: 20 tests pass and build OK. Google campaign goals, budgets and policy appeals remain unchanged. Actual chat-message delivery and post-publication performance still need live verification.
+
+# Google Ads policy restriction
+
+- [x] Read live state of all four campaigns: every restricted item carries Google's "Government documents and official services" restriction, including neutral tourism copy, the business name and logo, so the restriction follows the advertiser and destination, not the wording. Site and all landing pages return 200. No campaign changed.
+- [ ] Lift the restriction. Blocked: needs Google's certification or exclusion application plus advertiser verification, which only the account owner can submit; waiting on the owner's answer about the application status.
