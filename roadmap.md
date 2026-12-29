@@ -81,3 +81,8 @@
 - [x] Add clear application and WhatsApp actions at the top of the home page.
 - [x] Remove unsupported time promises and reduce competing floating prompts.
 - [x] Verify at 390/1280 widths: no horizontal overflow, correct WhatsApp number, one explicit conversion event, and application navigation. All 43 tests pass; build OK. No advertising account actions. Changes await publication.
+
+# Website assistant (owner-requested 2026-12-29)
+
+- [x] Replace the Skyfree chat with a first-party Arabic assistant limited to listed services; off-topic or manipulation hands off to WhatsApp. Verified at 390/1280. Needs publish.
+- [ ] Per-visitor daily cap not built (no standard server limit); offer to the owner if usage grows.

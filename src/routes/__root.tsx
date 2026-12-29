@@ -1,9 +1,10 @@
-import { useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import {
   Outlet,
   HeadContent,
   Scripts,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -22,13 +23,28 @@ import { enforceNativeUrlSafety } from "@/lib/nativeSafety";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import {
   CAMPAIGN_TAG_MANAGER_SCRIPT,
-  WEB_CHAT_WIDGET_SCRIPT,
   CLICKJACKING_SCRIPT,
   CONSENT_DEFAULTS_SCRIPT,
   GOOGLE_ADS_SCRIPT,
   ORGANIZATION_JSON_LD,
 } from "@/lib/headScripts";
 import appCss from "../styles.css?url";
+
+const SiteAssistant = lazy(() => import("@/components/assistant/SiteAssistant"));
+const STAFF_AREA = /^\/(admin|agent|tourism-portal|portal-)/;
+
+/** Customer assistant: loaded after hydration, hidden in staff areas. */
+function SiteAssistantMount() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  if (!ready || STAFF_AREA.test(pathname)) return null;
+  return (
+    <Suspense fallback={null}>
+      <SiteAssistant />
+    </Suspense>
+  );
+}
 
 const SITE_TITLE = "عطلات رحلاتكم — تجهيز ومراجعة ملفات طلبات التأشيرة";
 const SITE_DESCRIPTION = "وكالة سفر خاصة تقدم خدمات تجهيز ومراجعة ملفات طلبات التأشيرة والمساعدة في المواعيد وخدمات السفر. لسنا جهة حكومية ولا نصدر التأشيرات.";
@@ -39,7 +55,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" },
-      { httpEquiv: "Content-Security-Policy", content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://skyfree.io https://*.skyfree.io https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://accounts.google.com https://apis.google.com https://cdn.onesignal.com https://onesignal.com; style-src 'self' 'unsafe-inline' https://skyfree.io https://*.skyfree.io https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://skyfree.io https://*.skyfree.io https://ad.doubleclick.net data: blob: https://images.unsplash.com https://pagead2.googlesyndication.com https://visafaster.com https://www.visafaster.com https://hgxvwziiumjxifpgpjce.supabase.co https://flagcdn.com https://*.googleusercontent.com https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.sa https://*.google-analytics.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.googlesyndication.com; connect-src 'self' https://skyfree.io https://*.skyfree.io wss://skyfree.io https://ad.doubleclick.net https://td.doubleclick.net https://www.google.com.sa https://pagead2.googlesyndication.com https://hgxvwziiumjxifpgpjce.supabase.co wss://hgxvwziiumjxifpgpjce.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://accounts.google.com https://onesignal.com https://api.onesignal.com https://api.ipify.org https://www.google.com https://google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.googlesyndication.com; frame-src https://skyfree.io https://*.skyfree.io https://www.google.com https://bid.g.doubleclick.net https://accounts.google.com https://appleid.apple.com https://td.doubleclick.net https://*.doubleclick.net https://www.googletagmanager.com; form-action 'self' https://appleid.apple.com; object-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests" },
+      { httpEquiv: "Content-Security-Policy", content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://accounts.google.com https://apis.google.com https://cdn.onesignal.com https://onesignal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://ad.doubleclick.net data: blob: https://images.unsplash.com https://pagead2.googlesyndication.com https://visafaster.com https://www.visafaster.com https://hgxvwziiumjxifpgpjce.supabase.co https://flagcdn.com https://*.googleusercontent.com https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.sa https://*.google-analytics.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.googlesyndication.com; connect-src 'self' https://ad.doubleclick.net https://td.doubleclick.net https://www.google.com.sa https://pagead2.googlesyndication.com https://hgxvwziiumjxifpgpjce.supabase.co wss://hgxvwziiumjxifpgpjce.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://accounts.google.com https://onesignal.com https://api.onesignal.com https://api.ipify.org https://www.google.com https://google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.googlesyndication.com; frame-src https://www.google.com https://bid.g.doubleclick.net https://accounts.google.com https://appleid.apple.com https://td.doubleclick.net https://*.doubleclick.net https://www.googletagmanager.com; form-action 'self' https://appleid.apple.com; object-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests" },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "عطلات رحلاتكم" },
@@ -76,7 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { children: CONSENT_DEFAULTS_SCRIPT },
       { children: GOOGLE_ADS_SCRIPT },
       { children: CAMPAIGN_TAG_MANAGER_SCRIPT },
-      { children: WEB_CHAT_WIDGET_SCRIPT },
       { type: "application/ld+json", children: ORGANIZATION_JSON_LD },
     ],
   }),
@@ -118,6 +133,7 @@ function RootComponent() {
               <GTagMonitor />
               <PageViewTracker />
               <Outlet />
+              <SiteAssistantMount />
             </TooltipProvider>
           </AuthProvider>
         </LanguageProvider>
