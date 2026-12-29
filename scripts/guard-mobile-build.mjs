@@ -84,9 +84,10 @@ function shouldScanForPwaReferences(relativePath) {
 }
 
 function scanContent(content, relativePath) {
-  // `@lovable.dev/mcp-js` is a build-time npm package name (the MCP server SDK),
-  // not a runtime URL — it never redirects the native app to lovable.dev.
-  let sanitized = content.replace(/@lovable\.dev\/mcp-js(\/[a-z0-9/._-]*)?/gi, '@mcp-sdk');
+  // `@lovable.dev/mcp-js` (MCP server SDK) and `@lovable.dev/ai-gateway` (server-side
+  // model client used by the site assistant) are npm package names, not runtime URLs —
+  // they never redirect the native app to lovable.dev.
+  let sanitized = content.replace(/@lovable\.dev\/(mcp-js|ai-gateway)(?![a-z0-9-])(\/[a-z0-9/._-]*)?/gi, '@server-sdk');
 
   if (relativePath === 'package.json') {
     // These exact development dependency keys are preview tooling, not URLs.

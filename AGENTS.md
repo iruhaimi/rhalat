@@ -5,7 +5,7 @@
 - Keep the campaign landing outside MainLayout and its contacts in a campaign-only config; track explicit WhatsApp clicks, never page visits, to isolate advertising from the public customer journey.
 - Initialize Tag Manager in the document head after consent defaults, site-wide but outside the iOS wrapper, to preserve consent ordering and native tracking restrictions.
 - Send feature emails from their own authenticated Edge Functions through the managed email helpers; preserve the existing email tables as observational logs only, so delivery and suppression authority stay with Lovable.
-- Exempt only exact preview-tooling development dependency keys in the native build guard; keep scanning dependency values and runtime references to prevent redirect protection from being weakened.
+- Exempt only exact preview-tooling development dependency keys and exact server-side SDK package names in the native build guard; keep scanning dependency values and runtime references to prevent redirect protection from being weakened.
 - Keep the existing sitemap generator limited to real indexable routes and published public content; derive lastmod only from page-specific content timestamps and exclude account/payment-result pages.
 - Run the site on TanStack Start with file routes in `src/routes/`; keep page components in `src/pages/` reached through the `@/lib/router-compat` shim, so existing navigation calls keep working without a typed-router rewrite.
 - Give every public page its title, description, canonical link and share tags through its route `head()` using `src/lib/routeHead.ts`; the `SEO` component emits structured data only, so server-rendered previews never carry duplicate tags.

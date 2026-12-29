@@ -45,6 +45,11 @@ describe('native build guard', () => {
     expect(runGuard({}, 'import "@lovable.dev/vite-plugin-hmr-gate";').status).toBe(1);
   });
 
+  it('allows the server-side AI gateway package name but not look-alike packages', () => {
+    expect(runGuard({ dependencies: { '@lovable.dev/ai-gateway': '^0.4.1' } }, 'import "@lovable.dev/ai-gateway";').status).toBe(0);
+    expect(runGuard({}, 'import "@lovable.dev/ai-gateway-auth";').status).toBe(1);
+  });
+
   it('still rejects runtime redirect URLs', () => {
     expect(runGuard({ devDependencies: previewDependencies }, 'location.href = "https://lovable.dev/login";').status).toBe(1);
   });
