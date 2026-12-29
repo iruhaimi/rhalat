@@ -90,20 +90,20 @@ export default function CountriesSection({ countries, visaTypes, t }: CountriesS
   });
 
   return (
-    <section className="py-24 bg-canvas">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-16 bg-canvas" aria-labelledby="home-countries-title">
       <div className="container-section">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14"
+          className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-6 md:mb-8"
         >
           <div className="max-w-xl">
             <span className="font-jakarta text-xs font-bold tracking-[0.25em] uppercase text-brand mb-3 block">
               {t('countries.title') || 'وجهاتنا المميزة'}
             </span>
-            <h2 className="font-heading-ar text-4xl md:text-5xl font-extrabold text-navy mb-4 leading-tight">
+            <h2 id="home-countries-title" className="font-heading-ar text-4xl md:text-5xl font-extrabold text-navy mb-4 leading-tight">
               {t('countries.title')}
             </h2>
             <p className="font-body-ar text-base text-muted-foreground leading-relaxed">
@@ -125,7 +125,7 @@ export default function CountriesSection({ countries, visaTypes, t }: CountriesS
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
         >
-          {items.map(item => (
+          {items.map((item, index) => (
             <motion.div
               key={item.id}
               variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
@@ -136,7 +136,8 @@ export default function CountriesSection({ countries, visaTypes, t }: CountriesS
                 <img
                   src={item.flagUrl}
                   alt={item.name}
-                  loading="lazy"
+                  loading={index < 5 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
                   decoding="async"
                   className="w-full h-full object-cover image-render-auto transition-transform duration-700 group-hover:scale-110"
                 />
