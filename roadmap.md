@@ -59,9 +59,9 @@
 
 - [x] Read live state of all four campaigns: every restricted item carries Google's "Government documents and official services" restriction, including neutral tourism copy, the business name and logo, so the restriction follows the advertiser and destination, not the wording. Site and all landing pages return 200. No campaign changed.
 - [x] Replace two homepage claims ("no middlemen", "refund guarantee") with accurate wording; build OK.
-- [ ] Lift the restriction. Blocked: owner confirms no government body lists the business as authorized, only a commercial licence, which Google's policy page says it does not accept; the out-of-scope route does not match a site that takes visa applications and payment. Waiting on the owner's choice of direction (other advertised services, other channels, or pausing).
-- [x] Stop wasted spend (owner instruction 2026-12-29): paused the two disapproved campaigns and the Performance Max campaign that bid on map-direction actions; read-back shows all three PAUSED. Only the Smart campaign (9.3 SAR/day, 25 km around north Riyadh) remains enabled.
-- [ ] Remaining Smart campaign matches generic "travel office" searches, not visa customers. Waiting on the owner: keep or pause it, and whether the 30 SAR cap is per day or in total. No new visa campaign created: it would receive the same Google restriction.
+- [x] Close the Google visa-policy path without circumvention: owner confirms no government body lists the business as authorized, only a commercial licence, which Google's policy page does not accept; the out-of-scope route does not match a site that takes visa applications and payment. No duplicate visa campaign or appeal was created.
+- [x] Stop wasted spend (owner instruction 2026-12-29): paused the two disapproved campaigns, the Performance Max campaign that bid on map-direction actions, and the remaining Smart campaign; read-back confirms all four non-removed campaigns are PAUSED and none is enabled to spend.
+- [x] Review and close the remaining Smart campaign: 30-day evidence showed 170.86 SAR, 133 clicks, 9 calls, 2 conversations and 12 map-direction actions, with generic travel intent rather than confirmed in-scope visa enquiries. Campaign paused, not deleted; the 30 SAR daily-versus-total question is no longer needed because no replacement campaign was created.
 
 # Facebook and Instagram campaign (Riyadh visa-file enquiries)
 
