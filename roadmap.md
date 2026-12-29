@@ -62,3 +62,9 @@
 - [ ] Lift the restriction. Blocked: owner confirms no government body lists the business as authorized, only a commercial licence, which Google's policy page says it does not accept; the out-of-scope route does not match a site that takes visa applications and payment. Waiting on the owner's choice of direction (other advertised services, other channels, or pausing).
 - [x] Stop wasted spend (owner instruction 2026-12-29): paused the two disapproved campaigns and the Performance Max campaign that bid on map-direction actions; read-back shows all three PAUSED. Only the Smart campaign (9.3 SAR/day, 25 km around north Riyadh) remains enabled.
 - [ ] Remaining Smart campaign matches generic "travel office" searches, not visa customers. Waiting on the owner: keep or pause it, and whether the 30 SAR cap is per day or in total. No new visa campaign created: it would receive the same Google restriction.
+
+# Facebook and Instagram campaign (Riyadh visa-file enquiries)
+
+- [x] Recommend the platform and save the plan in Files (ads/briefs/riyadh_visa_enquiries_meta.md): goal, audience, Riyadh, Arabic, 30 SAR cap.
+- [ ] Connect the Meta ad account. Blocked: the owner closed the connection card on 2026-12-29; needs them to connect when ready.
+- [ ] Confirm whether the 30 SAR cap is daily or total; then creative, pixel on the WhatsApp tap, and creation approval.
