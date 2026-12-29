@@ -68,3 +68,9 @@
 - [x] Recommend the platform and save the plan in Files (ads/briefs/riyadh_visa_enquiries_meta.md): goal, audience, Riyadh, Arabic, 30 SAR cap.
 - [ ] Connect the Meta ad account. Blocked: the owner closed the connection card on 2026-12-29; needs them to connect when ready.
 - [ ] Confirm whether the 30 SAR cap is daily or total; then creative, pixel on the WhatsApp tap, and creation approval.
+
+# Google Search campaign: Riyadh visa office (owner-requested 2026-12-29)
+
+- [x] Fix WhatsApp conversion label: site sent to a removed action; now uses the enabled "Whatsapp click" action's label. Needs publish.
+- [x] Brief saved in Files (ads/briefs/riyadh_visa_office_search_brief_google.md): Riyadh, Arabic, 30 SAR/day, lands on /ads-visa.
+- [ ] Owner approves keywords and ad text; then publish, re-test the WhatsApp conversion on the live page, and open the creation approval.

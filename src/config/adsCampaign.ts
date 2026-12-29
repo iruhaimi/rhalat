@@ -4,7 +4,7 @@ export const ADS_CAMPAIGN = {
   whatsappMessage: 'مرحباً، أنا قادم من الإعلان وأرغب بتجهيز ملف وموعد تأشيرة',
   // Google Ads "WhatsApp Click" conversion (فئة: جهة اتصال).
   // 986-983-1137 is the Ads account number, not a conversion destination.
-  conversionDestination: 'AW-18502036693/8fXICLLzl74dENXZuvZE',
+  conversionDestination: 'AW-18502036693/9dbDCLSR9L8dENXZuvZE',
 } as const;
 
 export function campaignWhatsAppUrl(): string {
