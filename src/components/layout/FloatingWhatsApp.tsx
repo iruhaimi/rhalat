@@ -4,6 +4,7 @@ import { Link } from '@/lib/router-compat';
 import { trackConversion } from '@/lib/gtagEvents';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SITE_CONTACT } from '@/config/contact';
+import { ADS_CAMPAIGN } from '@/config/adsCampaign';
 
 const actionClass = 'relative z-10 flex h-12 min-w-12 items-center justify-center gap-2 rounded-full px-3 shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-4';
 
@@ -17,7 +18,8 @@ export default function FloatingWhatsApp() {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   const handleWhatsAppClick = () => {
-    trackConversion('generate_lead', { source: 'floating_whatsapp' });
+    // Explicit WhatsApp tap: counts for the Google Ads "Whatsapp click" goal (ads land on the home page).
+    trackConversion('generate_lead', { source: 'floating_whatsapp', channel: 'whatsapp' }, ADS_CAMPAIGN.conversionDestination);
   };
 
   return (

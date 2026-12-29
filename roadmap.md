@@ -72,5 +72,6 @@
 # Google Search campaign: Riyadh visa office (owner-requested 2026-12-29)
 
 - [x] Fix WhatsApp conversion label: site sent to a removed action; now uses the enabled "Whatsapp click" action's label. Needs publish.
-- [x] Brief saved in Files (ads/briefs/riyadh_visa_office_search_brief_google.md): Riyadh, Arabic, 30 SAR/day, lands on /ads-visa.
+- [x] Brief saved in Files (ads/briefs/riyadh_visa_office_search_brief_google.md): Riyadh, Arabic, 30 SAR/day, lands on the home page (owner changed 2026-12-29).
 - [ ] Owner approves keywords and ad text; then publish, re-test the WhatsApp conversion on the live page, and open the creation approval.
+- [x] Owner changed the ad destination to the home page; the floating WhatsApp button now reports the "Whatsapp click" conversion. Needs publish and live re-test.
