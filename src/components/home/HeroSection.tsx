@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from '@/lib/router-compat';
-import { Search, ArrowLeft, Globe, Sparkles, Clock, ShieldCheck } from 'lucide-react';
+import { Search, ArrowLeft, Globe, Sparkles, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -11,6 +11,8 @@ import parisImage from '@/assets/destination-paris.jpg';
 import istanbulImage from '@/assets/destination-istanbul.jpg';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserRound } from 'lucide-react';
+import { ADS_CAMPAIGN, campaignWhatsAppUrl } from '@/config/adsCampaign';
+import { trackConversion } from '@/lib/gtagEvents';
 
 interface HeroDestination {
   id: string;
@@ -120,6 +122,17 @@ export default function HeroSection() {
                 )}
               </p>
 
+              <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Button asChild size="lg" className="h-14 rounded-2xl">
+                  <Link to="/apply">{isRTL ? 'قدّم الآن' : 'Apply now'}<ArrowLeft className="h-4 w-4 rtl-flip" /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-14 rounded-2xl border-success/40 text-success hover:text-success">
+                  <a href={campaignWhatsAppUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion('generate_lead', { source: 'home_hero', channel: 'whatsapp' }, ADS_CAMPAIGN.conversionDestination)}>
+                    <MessageCircle className="h-5 w-5" />{isRTL ? 'استفسر عن التأشيرة' : 'Ask about your visa'}
+                  </a>
+                </Button>
+              </div>
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{isRTL ? 'خدمة خاصة مدفوعة لتجهيز الملف؛ الرسوم الحكومية منفصلة، والقرار النهائي للسفارة.' : 'Paid private file-preparation service; government fees are separate and the embassy makes the final decision.'}</p>
               <form onSubmit={(event) => { event.preventDefault(); searchDestinations(); }} className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
                   <Search className="absolute start-5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -145,14 +158,14 @@ export default function HeroSection() {
           <div className="md:col-span-4 bg-navy text-navy-foreground rounded-5xl p-8 md:p-10 flex flex-col justify-between relative overflow-hidden min-h-[280px] md:min-h-[460px]">
             <div className="relative z-10">
               <p className="font-jakarta text-xs uppercase tracking-[0.2em] opacity-60 mb-3">
-                {isRTL ? 'متوسط سرعة المعالجة' : 'Average processing'}
+                {isRTL ? 'قبل التقديم' : 'Before submission'}
               </p>
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="font-display text-7xl md:text-8xl font-bold tracking-tighter leading-none">
-                  {getSetting('card_processing_time_value', '05', '05')}
+                <span className="font-display text-5xl md:text-6xl font-bold tracking-tighter leading-none">
+                  {isRTL ? 'ملفك' : 'Your file'}
                 </span>
                 <span className="font-heading-ar text-xl md:text-2xl font-bold opacity-80">
-                  {isRTL ? 'أيام' : 'days'}
+                  {isRTL ? 'أولًا' : 'first'}
                 </span>
               </div>
               <p className="font-body-ar text-sm opacity-75 leading-relaxed max-w-[260px]">

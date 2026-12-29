@@ -73,5 +73,11 @@
 
 - [x] Fix WhatsApp conversion label: site sent to a removed action; now uses the enabled "Whatsapp click" action's label. Needs publish.
 - [x] Brief saved in Files (ads/briefs/riyadh_visa_office_search_brief_google.md): Riyadh, Arabic, 30 SAR/day, lands on the home page (owner changed 2026-12-29).
-- [ ] Owner approves keywords and ad text; then publish, re-test the WhatsApp conversion on the live page, and open the creation approval.
+- [ ] Campaign creation held: owner paused all advertising management on 2026-12-29; no account actions until explicitly resumed.
 - [x] Owner changed the ad destination to the home page; the floating WhatsApp button now reports the "Whatsapp click" conversion. Needs publish and live re-test.
+
+# Website readiness for campaigns
+
+- [x] Add clear application and WhatsApp actions at the top of the home page.
+- [x] Remove unsupported time promises and reduce competing floating prompts.
+- [x] Verify at 390/1280 widths: no horizontal overflow, correct WhatsApp number, one explicit conversion event, and application navigation. All 43 tests pass; build OK. No advertising account actions. Changes await publication.

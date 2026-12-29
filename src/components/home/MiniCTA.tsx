@@ -27,7 +27,7 @@ export default function MiniCTA() {
                 {isRTL ? 'وجدت الوجهة المناسبة؟ ابدأ طلب خدمة تجهيز التأشيرة' : 'Found your destination? Start your visa preparation request'}
               </p>
               <p className="font-body-ar text-sm text-muted-foreground">
-                {isRTL ? 'تقديم سريع خلال 60 ثانية — بدون تعقيد' : 'Fast application in 60 seconds — no hassle'}
+                {isRTL ? 'اطّلع على المتطلبات قبل البدء، وأكمل طلبك خطوة بخطوة' : 'Check the requirements first, then complete your request step by step'}
               </p>
             </div>
           </div>

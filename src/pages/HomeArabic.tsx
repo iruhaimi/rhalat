@@ -17,7 +17,6 @@ const TestimonialsSection = lazy(() => import('@/components/home/TestimonialsSec
 const FAQSection = lazy(() => import('@/components/home/FAQSection'));
 const CTASection = lazy(() => import('@/components/home/CTASection'));
 const MiniCTA = lazy(() => import('@/components/home/MiniCTA'));
-const StickyCTABar = lazy(() => import('@/components/home/StickyCTABar'));
 
 export default function HomeArabic() {
   const { t } = useLanguage();
@@ -61,7 +60,6 @@ export default function HomeArabic() {
         <TestimonialsSection />
         <FAQSection t={t} />
         <CTASection t={t} />
-        <StickyCTABar />
       </Suspense>
     </div>
   );

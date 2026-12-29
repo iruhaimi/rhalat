@@ -33,7 +33,7 @@ export default function CTASection({ t }: CTASectionProps) {
 
           <div className="relative z-10 max-w-2xl mx-auto text-white">
             <motion.h2 variants={fadeUp} className="font-heading-ar text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-              {isRTL ? 'احجز موعدك خلال 60 ثانية' : 'Book your appointment in 60 seconds'}
+              {isRTL ? 'جاهز تبدأ طلبك؟' : 'Ready to start your application?'}
             </motion.h2>
             <motion.p variants={fadeUp} className="font-body-ar text-lg md:text-xl opacity-90 mb-10 leading-relaxed">
               {isRTL
