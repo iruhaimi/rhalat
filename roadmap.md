@@ -86,3 +86,12 @@
 
 - [x] Replace the Skyfree chat with a first-party Arabic assistant limited to listed services; off-topic or manipulation hands off to WhatsApp. Verified at 390/1280. Needs publish.
 - [ ] Per-visitor daily cap not built (no standard server limit); offer to the owner if usage grows.
+
+# Organic social publishing (owner-requested 2026-12-29)
+
+- [x] Telegram channel @rhaltkom: bot is a channel admin with publish rights; first post published (message 3).
+- [x] Website assistant verified live on the published site: opens, answers from site data, 6-question counter, hands off to WhatsApp.
+- [ ] Instagram connection: the connect card was closed by the owner on 2026-12-29, so nothing is connected; needed before any post is published there.
+- [ ] X (Twitter): the available connection reads posts only and cannot publish; prepared posts open in X with one click.
+- [ ] TikTok / Snapchat: no publishing connection available; the owner uploads the prepared short videos.
+- [ ] Week-1 content plan: every post still awaits the owner's approval before publishing.
