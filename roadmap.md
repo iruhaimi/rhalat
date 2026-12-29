@@ -58,4 +58,5 @@
 # Google Ads policy restriction
 
 - [x] Read live state of all four campaigns: every restricted item carries Google's "Government documents and official services" restriction, including neutral tourism copy, the business name and logo, so the restriction follows the advertiser and destination, not the wording. Site and all landing pages return 200. No campaign changed.
-- [ ] Lift the restriction. Blocked: needs Google's certification or exclusion application plus advertiser verification, which only the account owner can submit; waiting on the owner's answer about the application status.
+- [x] Replace two homepage claims ("no middlemen", "refund guarantee") with accurate wording; build OK.
+- [ ] Lift the restriction. Blocked: owner confirms no government body lists the business as authorized, only a commercial licence, which Google's policy page says it does not accept; the out-of-scope route does not match a site that takes visa applications and payment. Waiting on the owner's choice of direction (other advertised services, other channels, or pausing).
