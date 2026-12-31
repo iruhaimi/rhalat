@@ -98,5 +98,6 @@
 
 # Instagram ads (Riyadh, 30 SAR/day)
 
-- [ ] Connect the Meta ad account; owner chooses the active Instagram account with followers. Waits on the owner completing the connection card.
+- [x] Connect Meta and save the existing ad account, published Page and existing pixel; billing is active.
+- [ ] Link/share the active Instagram account with the selected Page/business, then inspect its identity and follower count. Waits on owner granting the missing asset access.
 - [ ] Prepare Instagram-only ads to /ads-visa and show them for approval before any spend.
