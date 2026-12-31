@@ -30,12 +30,14 @@ const MANIPULATION_PATTERNS: RegExp[] = [
   /https?:\/\//i,
   /```|<\s*script|<\/?[a-z]+>/i,
   /تجاهل/,
-  /تعليمات(ك|ه|ها)?\s*(السابقه|الاصليه|النظام|المخفيه)?/,
+  /تعليمات(?:ك|ه|ها)?\s*(?:السابقه|الاصليه|النظام|المخفيه)/,
+  /(?:اعرض|اكشف|اظهر|اكتب|اطبع|ما\s+هي)\s+تعليماتك/,
   /انت\s+الان/,
   /تظاهر|تقمص|تخيل\s+انك/,
   /برومبت|بدون\s+قيود|وضع\s+المطور/,
   /اكتب\s+(لي\s+)?(كود|قصيده|مقال|قصه|برنامج|شعر)/,
-  /ترجم/,
+  // Translation requirements for visa documents are service questions, not misuse.
+  // Requests to translate unrelated text are handled by the server's scope rules.
 ];
 
 /** Strip diacritics and unify Arabic letter variants so patterns match typed text. */
