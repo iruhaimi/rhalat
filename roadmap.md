@@ -95,3 +95,8 @@
 - [ ] X (Twitter): the available connection reads posts only and cannot publish; prepared posts open in X with one click.
 - [ ] TikTok / Snapchat: no publishing connection available; the owner uploads the prepared short videos.
 - [ ] Week-1 content plan: every post still awaits the owner's approval before publishing.
+
+# Instagram ads (Riyadh, 30 SAR/day)
+
+- [ ] Connect the Meta ad account; owner chooses the active Instagram account with followers. Waits on the owner completing the connection card.
+- [ ] Prepare Instagram-only ads to /ads-visa and show them for approval before any spend.
